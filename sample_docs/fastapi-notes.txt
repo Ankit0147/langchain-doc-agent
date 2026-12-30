@@ -1,0 +1,11 @@
+FastAPI Notes (sample document)
+
+FastAPI is a Python web framework for building APIs with automatic request validation and interactive documentation. Endpoints declare Pydantic models for request bodies, and FastAPI validates incoming JSON against those models before your handler runs, returning a clear 422 error when validation fails.
+
+FastAPI generates OpenAPI documentation automatically, served as an interactive Swagger UI at the /docs path. This makes it easy for other developers to try endpoints from the browser without writing a client first.
+
+Uvicorn is the ASGI server most commonly used to run FastAPI applications. A typical production command binds uvicorn to all interfaces on port 8000 behind a reverse proxy, while --reload is used only during local development.
+
+For file uploads, FastAPI uses multipart form data with the UploadFile type, which streams large files instead of loading them entirely into memory. Upload endpoints should still enforce a maximum file size and an allow-list of file extensions, because client-supplied filenames and content types cannot be trusted.
+
+Dependency injection in FastAPI lets endpoints share setup code such as authentication checks or database sessions through the Depends mechanism, which keeps handlers small and makes them easier to test with dependency overrides.
